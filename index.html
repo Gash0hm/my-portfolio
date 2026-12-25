@@ -181,11 +181,7 @@ const SITE={
   email:"ayoragershom76@gmail.com",
   phone:"0707097175",
   tel:"+254707097175",
-  linkedin:"",
-  instagram:"",
-  x:"",
-  facebook:"",
-  tiktok:"",
+  instagram:"https://www.instagram.com/gash0hm/?utm_source=portfolio",
   github:"https://github.com/Gash0hm",
   circleAiUrl:"",
   mediflorUrl:""
@@ -196,7 +192,7 @@ const add=(box,text,href)=>{const e=document.createElement(href?'a':'div');if(hr
 add('#links','Email '+SITE.email,'mailto:'+SITE.email);
 add('#links','Call '+SITE.phone,'tel:'+SITE.tel);
 [['Circle AI website',SITE.circleAiUrl],['Mediflor website',SITE.mediflorUrl]].forEach(([t,h])=>h&&add('#links',t,h));
-[['LinkedIn',SITE.linkedin],['Instagram',SITE.instagram],['X',SITE.x],['Facebook',SITE.facebook],['TikTok',SITE.tiktok],['GitHub',SITE.github]].forEach(([t,h])=>add('#socials',`<b>${t}</b><span>${h?'Visit my page':'Link coming soon'}</span>`,h));
+[['Instagram',SITE.instagram],['GitHub',SITE.github]].forEach(([t,h])=>{const e=document.createElement('a');e.href=h;e.target='_blank';e.rel='noopener noreferrer';e.innerHTML=`<b>${t}</b><span>Visit my page ↗</span>`;$('#socials').append(e)});
 const books=[['Circle AI','Tech lead and web developer','#f8dccb','#ff9f80'],['Mediflor','Tech lead and web developer','#d3e3d2','#8fb59a'],['Motion graphics','Core skill','#e2daf0','#b4a6d8'],['UI/UX design','Core skill','#d3e6f1','#a3c8de']];
 let n=0,hold=false;
 const next=()=>{const [t,l,c,s]=books[n=(n+1)%books.length];$('#bt').textContent=t;$('#bl').textContent=l;$('.book').style.setProperty('--c',c);$('.book').style.setProperty('--s',s)};
